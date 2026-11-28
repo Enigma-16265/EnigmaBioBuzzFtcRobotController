@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.pedropathing.api.Paths;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.*;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -17,6 +15,9 @@ import org.firstinspires.ftc.teamcode.teleop.OpModeStorage;
  * "It drive"
  */
 public class Drive {
+    private double neededHeading;
+    private boolean neededHeadingOnce = false;
+    private boolean once = false;
     private Follower follower;
     public Drive(HardwareMap hardwareMap) {
         follower = Constants.create(hardwareMap);
@@ -58,14 +59,34 @@ public class Drive {
         return heading;
     }
 
+    public void captureHeadingSnapshot(Vision v) {
+        neededHeading = v.getNeededHeading(follower);
+    }
+
+    public void setNeededHeadingOnce(boolean set) {
+        neededHeadingOnce = set;
+    }
+
+    public boolean getNeededHeadingOnce() {
+        return neededHeadingOnce;
+    }
+
+    public void setOnce(boolean set) {
+        once = set;
+    }
+
+    public boolean getOnce() {
+        return once;
+    }
+
     public void turnToHeadingInPlace(double heading) {
-        Pose toTurnTo = new Pose(follower.pose().x(), follower.pose().y(), heading);
+        Pose toTurnTo = new Pose(follower.pose().x(), follower.pose().y(), (heading + Math.PI));
         //follower.follow(Paths.line(follower.pose(), toTurnTo));
         follower.hold(toTurnTo);
     }
 
     public void turnToHeadingInPlace(Vision v) {
-        Pose toTurnTo = new Pose(follower.pose().x(), follower.pose().y(), v.getNeededHeading(follower));
+        Pose toTurnTo = new Pose(follower.pose().x(), follower.pose().y(), neededHeading);
         //follower.follow(Paths.line(follower.pose(), toTurnTo));
         follower.hold(toTurnTo);
     }

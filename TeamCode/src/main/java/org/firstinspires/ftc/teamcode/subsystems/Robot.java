@@ -57,16 +57,37 @@ public class Robot {
                     turnTimer.reset();
                 })
                 .setExecute(() -> {
+//                    if(v.canSeeUprightAllianceCell(alliance)) {
+//                        if(!d.getNeededHeadingOnce()) {
+//                            d.captureHeadingSnapshot(v);
+//                            d.setNeededHeadingOnce(true);
+//                        }
+//                        d.turnToHeadingInPlace(v);
+//                    }
+//                    else {
+//                        d.turnToHeadingInPlace(d.getHeadingToPoint(alliance));
+//                    }
                     if(v.canSeeUprightAllianceCell(alliance)) {
-                        d.turnToHeadingInPlace(v);
+                        if(!d.getOnce()) {
+                            d.captureHeadingSnapshot(v);
+                            d.setOnce(true);
+                            d.turnToHeadingInPlace(v);
+                        }
                     }
                     else {
-                        d.turnToHeadingInPlace(d.getHeadingToPoint(alliance));
+                        if(d.getOnce()) {
+                            d.turnToHeadingInPlace(v);
+                        }
+                        else {
+                            d.turnToHeadingInPlace(d.getHeadingToPoint(alliance));
+                        }
                     }
                 })
-                .setDone(() ->
-                        v.withinDeadzone() || turnTimer.milliseconds() >= 700 //|| !d.getFollower().isBusy()
-                );
+                .setEnd(endCondition -> {
+                    //d.setNeededHeadingOnce(false);
+                    d.setOnce(false);
+                })
+                .setDone(() -> (v.withinDeadzone() && !d.getFollower().isBusy()) || turnTimer.milliseconds() >= 700);
     }
 
 
