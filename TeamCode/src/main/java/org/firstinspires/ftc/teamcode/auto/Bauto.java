@@ -96,12 +96,7 @@ public class Bauto extends OpMode {
 
     private Command shoot() {
         return sequential(
-                r.s.openGates,
-                waitMs(150),
-                r.i.setFeeding,
-                waitMs(450),
-                r.i.stopIntake,
-                r.s.closeGates,
+                r.shoot(),
                 setHasBalls(false)
         );
     }

@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
  */
 public class Shooter {
     private PIDController pollenController, nectarController;
-    private int pollenTargetSpeed = 1080, nectarTargetSpeed = 1100;
+    private int pollenTargetSpeed = 1040, nectarTargetSpeed = 1100;
     private final double pP = 0.017, pI = 0.0, pD = 0.0;
     private final double nP = 0.0, nI = 0.0, nD = 0.0;
     private final double POLLEN_GATE_OPEN_POS = 0.28;

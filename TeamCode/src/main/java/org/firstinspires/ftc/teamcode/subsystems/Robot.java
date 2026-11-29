@@ -42,7 +42,7 @@ public class Robot {
                 s.openGates,
                 waitMs(150),
                 i.setFeeding,
-                waitMs(2500),
+                waitMs(2000),
                 setShooting(false),
                 i.stopIntake,
                 s.closeGates
