@@ -13,16 +13,16 @@ import com.qualcomm.robotcore.hardware.Servo;
  */
 public class Shooter {
     private PIDController pollenController, nectarController;
-    private int pollenTargetSpeed = 1040, nectarTargetSpeed = 1100;
-    private final double pP = 0.017, pI = 0.0, pD = 0.0;
+    private int pollenTargetSpeed = 1020, nectarTargetSpeed = 1100;
+    private final double pP = 0.018, pI = 0.0, pD = 0.0;
     private final double nP = 0.0, nI = 0.0, nD = 0.0;
     private final double POLLEN_GATE_OPEN_POS = 0.28;
     private final double POLLEN_GATE_CLOSE_POS = 0.1;
     private final double NECTAR_GATE_OPEN_POS = 0.6;
     private final double NECTAR_GATE_CLOSE_POS = 0.4;
-    private final int[] pollenShooterSpeeds = {1200, 1250, 1300, 1350};
+    //private final int[] pollenShooterSpeeds = {1200, 1250, 1300, 1350};
     private final double[] pollenHoodPoses = {0.53, 0.56, 0.59, 0.62}; //important tweak values
-    private final int[] nectarShooterSpeeds = {1300, 1350, 1400, 1450};
+    //private final int[] nectarShooterSpeeds = {1300, 1350, 1400, 1450};
     private final double[] nectarHoodPoses = {0.5, 0.53, 0.56, 0.59};
     private final double[] distanceThresholds = {44, 47, 50, 53, 56};
     private boolean shooterOn = false;
@@ -84,6 +84,7 @@ public class Shooter {
     public double getPollenHoodPos() {return pollenHood.getPosition();}
     public double getNectarHoodPos() {return nectarHood.getPosition();}
 
+    /*
     private int desiredPollenSpeedBasedOnDistance(Vision v) {
         double distance = v.getDistanceToFiducial();
         double index = getDistanceIndex(distance);
@@ -95,7 +96,9 @@ public class Shooter {
         return pollenShooterSpeeds[getDistanceIndex(index)];
     }
 
-    private double desiredPollenHoodPosBasedOnDistance(Vision v) {
+     */
+
+    public double desiredPollenHoodPosBasedOnDistance(Vision v) {
         double distance = v.getDistanceToFiducial();
         double index = getDistanceIndex(distance);
 
@@ -106,6 +109,7 @@ public class Shooter {
         return pollenHoodPoses[getDistanceIndex(index)];
     }
 
+    /*
     private int desiredNectarSpeedBasedOnDistance(Vision v) {
         double distance = v.getDistanceToFiducial();
         double index = getDistanceIndex(distance);
@@ -116,6 +120,8 @@ public class Shooter {
 
         return nectarShooterSpeeds[getDistanceIndex(index)];
     }
+
+     */
 
     private double desiredNectarHoodPosBasedOnDistance(Vision v) {
         double distance = v.getDistanceToFiducial();
@@ -152,7 +158,7 @@ public class Shooter {
 //    }
 
     public void setShootersBasedOnDistance(Vision v) {
-        pollenTargetSpeed = desiredPollenSpeedBasedOnDistance(v);
+        //pollenTargetSpeed = desiredPollenSpeedBasedOnDistance(v);
         pollenHood.setPosition(desiredPollenHoodPosBasedOnDistance(v));
     }
 

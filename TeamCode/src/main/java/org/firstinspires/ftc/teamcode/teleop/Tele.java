@@ -20,31 +20,15 @@ public class Tele extends OpMode {
     }
 
     private void telemetry() {
-//        telemetry.addData("Pollen Shooter Speed", r.s.getPollenShooterVelocity());
-//        telemetry.addData("Nectar Shooter Speed", r.s.getNectarShooterVelocity());
-//        telemetry.addData("Pollen Hood Pos", r.s.getPollenHoodPos());
-//        telemetry.addData("Nectar Hood Pos", r.s.getNectarHoodPos());
         telemetry.addData("X", r.d.getPose().x());
         telemetry.addData("Y", r.d.getPose().y());
         telemetry.addData("Heading", Math.toDegrees(r.d.getPose().heading()));
         telemetry.addData("can see upright cell", r.v.canSeeUprightAllianceCell(alliance));
         telemetry.addData("within deadzone", r.v.withinDeadzone());
-        //for(int i : r.v.getVisibleNumberIds()) {
-        //    telemetry.addData("id", i);
-        //}
-        telemetry.addData("shooter on", r.s.isShooterOn());
+        //telemetry.addData("shooter on", r.s.isShooterOn());
         telemetry.addData("shooter vel", r.s.getPollenShooterVelocity());
-        //telemetry.addData("vision ids", r.v.getVisibleNumberIds());
-        //telemetry.addData("tx", r.v.getTx());
-        //telemetry.addData("get fps", r.v.getStatus().getFps());
-        //telemetry.addLine("-------------");
-        //telemetry.addData("focused cell name", r.v.getFocusedCellName());
         telemetry.addData("focused cell estimated tx", r.v.getFocusedCellCenterTx());
-
-//        telemetry.addData("Cluster", r.v.getSelectedCluster());
-//        telemetry.addData("Visible Tags", r.v.getVisibleTagIds());
-//        telemetry.addData("Estimated Center TX", r.v.getEstimatedCenterTx());
-//        telemetry.addData("Centered", r.v.withinDeadzone());
+        telemetry.addData("vision distance", r.s.desiredPollenHoodPosBasedOnDistance(r.v));
 
         telemetry.update();
     }
