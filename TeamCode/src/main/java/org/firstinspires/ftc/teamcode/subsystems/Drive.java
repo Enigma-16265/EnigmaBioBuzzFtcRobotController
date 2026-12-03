@@ -38,6 +38,8 @@ public class Drive {
                 follower.pose().heading()
         );
 
+        //follower.manual();
+
         if(!follower.isBusy())
             ManualDrive.driveOrHold(follower, powers);
     }

@@ -34,44 +34,47 @@ public class Bauto extends OpMode {
     /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(54.75, 7.75, 270);
-    private final Pose strafeToShootPos = poseFactory.of(58.75, 7.75, 270);
-    private final Pose pickupGarden = poseFactory.of(9.75, 8.75, -171.0274);
-    private final Pose pickupGardenControl1 = poseFactory.of(47.75, 14.75, 0);
-    private final Pose fromGardenToAudienceCellStart = poseFactory.of(9.75, 8.75, 5);
-    private final Pose fromGardenToAudienceCell = poseFactory.of(58.75, 7.75, 270);
-    private final Pose fromAudienceCellToWallCell = poseFactory.of(58.75, 133.75, -270);
-    private final Pose fromAudienceCellToWallCellSegment1Heading = poseFactory.of(58.75, 133.75, 270);
-    private final Pose fromAudienceCellToWallCellSegment2Start = poseFactory.of(58.75, 133.75, -90);
-    private final Pose fromAudienceCellToWallCellSegment2End = poseFactory.of(58.75, 133.75, 90);
-    private final Pose prepareTeammatePush = poseFactory.of(9.75, 60.75, 270);
-    private final Pose prepareTeammatePushControl1 = poseFactory.of(10.75, 97.75, 0);
-    private final Pose prepareTeammatePushControl2 = poseFactory.of(58.75, 57.75, 0);
-    private final Pose pushTeammateAndPark = poseFactory.of(13.75, 109.75, -123.6901);
-    private final Pose pushTeammateAndParkControl1 = poseFactory.of(1.75, 91.75, 0);
+    private final Pose start = poseFactory.of(54.7086, 7.2621, 90);
+    private final Pose shootPreload = poseFactory.of(22.75, 21.75, 230);
+    private final Pose intakeGardenStart = poseFactory.of(22.75, 21.75, 230);
+    private final Pose intakeGarden = poseFactory.of(8.75, 8.75, 270);
+    private final Pose intakeGardenControl1 = poseFactory.of(16.6773, 13.8165, 0);
+    private final Pose checkCellStart = poseFactory.of(8.75, 8.75, 270);
+    private final Pose checkCell = poseFactory.of(22.75, 21.75, 230);
+    private final Pose prepareTunnelStart = poseFactory.of(22.75, 21.75, 230);
+    private final Pose prepareTunnel = poseFactory.of(57.75, 32.75, 90);
+    private final Pose tunnel = poseFactory.of(57.75, 127.75, 90);
+    private final Pose preparePushStart = poseFactory.of(57.75, 127.75, 90);
+    private final Pose preparePush = poseFactory.of(14.75, 71.75, 270);
+    private final Pose push = poseFactory.of(14.75, 115.75, -120.9638);
+    private final Pose pushControl1 = poseFactory.of(5.75, 100.75, 0);
 
-    public Path strafeToShootPos() {
-        return Paths.line(start, strafeToShootPos).constant(strafeToShootPos);
+    public Path shootPreload() {
+        return Paths.line(start, shootPreload).linear(start, shootPreload);
     }
 
-    public Path pickupGarden() {
-        return Paths.curve(strafeToShootPos, pickupGardenControl1, pickupGarden).tangent();
+    public Path intakeGarden() {
+        return Paths.curve(intakeGardenStart, intakeGardenControl1, intakeGarden).linear(intakeGardenStart, intakeGarden);
     }
 
-    public Path fromGardenToAudienceCell() {
-        return Paths.line(fromGardenToAudienceCellStart, fromGardenToAudienceCell).linear(fromGardenToAudienceCellStart, fromGardenToAudienceCell);
+    public Path checkCell() {
+        return Paths.line(checkCellStart, checkCell).linear(checkCellStart, checkCell);
     }
 
-    public Path fromAudienceCellToWallCell() {
-        return Paths.line(fromGardenToAudienceCell, fromAudienceCellToWallCell).heading(Interpolator.piecewise().until(0.75, Interpolator.constant(fromAudienceCellToWallCellSegment1Heading)).until(1, Interpolator.linear(fromAudienceCellToWallCellSegment2Start, fromAudienceCellToWallCellSegment2End)));
+    public Path prepareTunnel() {
+        return Paths.line(prepareTunnelStart, prepareTunnel).linear(prepareTunnelStart, prepareTunnel);
     }
 
-    public Path prepareTeammatePush() {
-        return Paths.curve(fromAudienceCellToWallCell, prepareTeammatePushControl1, prepareTeammatePushControl2, prepareTeammatePush).constant(prepareTeammatePush);
+    public Path tunnel() {
+        return Paths.line(prepareTunnel, tunnel).constant(tunnel);
     }
 
-    public Path pushTeammateAndPark() {
-        return Paths.curve(prepareTeammatePush, pushTeammateAndParkControl1, pushTeammateAndPark).reverseTangent();
+    public Path preparePush() {
+        return Paths.line(preparePushStart, preparePush).linear(preparePushStart, preparePush);
+    }
+
+    public Path push() {
+        return Paths.curve(preparePush, pushControl1, push).reverseTangent();
     }
 
     /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -104,15 +107,16 @@ public class Bauto extends OpMode {
     private Command autoRoutine() {
         //This is 1 - 1.5 tips
         return sequential(
-                follow(follower, strafeToShootPos()),
+                follow(follower, shootPreload()),
                 shoot(),
-                follow(follower, pickupGarden()),
-                follow(follower, fromGardenToAudienceCell()),
+                follow(follower, intakeGarden()),
+                follow(follower, checkCell()),
                 conditional(() -> r.v.canSeeUprightAllianceCell(alliance), shoot(), zilch()),
-                follow(follower, fromAudienceCellToWallCell()),
+                follow(follower, prepareTunnel()),
+                follow(follower, tunnel()),
                 conditional(() -> hasBalls, shoot(), zilch()),
-                follow(follower, prepareTeammatePush()),
-                follow(follower, pushTeammateAndPark())
+                follow(follower, preparePush()),
+                follow(follower, push())
         );
     }
 

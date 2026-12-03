@@ -38,7 +38,7 @@ public class Vision {
     private double averageTx = 0.0;
     private double estimatedCenterTx = 0.0;
 
-    private static final double DEADZONE = 1.5;
+    private static final double DEADZONE = 3;
 
     private static final double LEFTEST_OFFSET = 7.5;
     private static final double LEFT_OFFSET = 4.0;
@@ -135,6 +135,9 @@ public class Vision {
     }
 
     private double getPositionOffset(AprilTagData.TagPosition position) {
+        if (position == null) {
+            return 0.0;
+        }
         switch (position) {
 
             case LEFTEST:
