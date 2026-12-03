@@ -21,6 +21,7 @@ import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.enums.Alliances;
+import org.firstinspires.ftc.teamcode.giggles.FunFacts;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.teleop.OpModeStorage;
@@ -128,6 +129,9 @@ public class Bauto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+
+        telemetry.addLine("Fun fact: " + FunFacts.getRandomFact());
+        telemetry.update();
     }
 
     @Override

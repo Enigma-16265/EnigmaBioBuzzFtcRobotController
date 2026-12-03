@@ -9,6 +9,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.enums.Alliances;
+import org.firstinspires.ftc.teamcode.giggles.FunFacts;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 
 //Jett was NOT here... omg omg he so tuff fr fr oml 6767 he the tuffest sigma losercore playlist listener
@@ -39,6 +40,9 @@ public class Tele extends OpMode {
     public void init() {
         r = new Robot(hardwareMap, alliance);
         Scheduler.schedule(r.s.closeGates);
+
+        telemetry.addLine("Fun fact: " + FunFacts.getRandomFact());
+        telemetry.update();
     }
 
     @Override
