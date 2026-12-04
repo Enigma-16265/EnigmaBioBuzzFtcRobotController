@@ -63,10 +63,10 @@ public class ShooterPIDTuner extends OpMode {
         nectarController = new PIDController(nP, nI, nD);
 
         pollenShooter = hardwareMap.get(DcMotorEx.class, "pollenShooter");
+        pollenShooter.setDirection(DcMotorSimple.Direction.REVERSE);
         nectarShooter = hardwareMap.get(DcMotorEx.class, "nectarShooter");
 
-        pollenShooter.setDirection(DcMotorSimple.Direction.REVERSE);
-
+        //nectarGate = hardwareMap.get(Servo.class, "nectarGate");
         pollenHood = hardwareMap.get(Servo.class, "pollenHood");
         //nectarHood = hardwareMap.get(Servo.class, "nectarHood");
     }
