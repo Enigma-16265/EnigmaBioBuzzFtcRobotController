@@ -7,6 +7,7 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 public class ShooterPIDTuner extends OpMode {
     private TelemetryManager telemetryM;
     private PIDController pollenController, nectarController;
+    private DcMotor intakeLeft, intakeRight;
     private DcMotorEx pollenShooter, nectarShooter;
     private Servo pollenHood, nectarHood;
     public static int pollenTargetSpeed = 800, nectarTargetSpeed = 1250;
@@ -26,6 +28,7 @@ public class ShooterPIDTuner extends OpMode {
     public static double nP = 0.01, nI = 0.0, nD = 0.0;
     public static double pollenHoodPos = 0.5, nectarHoodPos = 0.62;
     public static boolean shooterOn = false;
+    public static boolean intake = false;
 
     public boolean isShooterOn() {
         return shooterOn;// == 1;
@@ -69,6 +72,11 @@ public class ShooterPIDTuner extends OpMode {
         //nectarGate = hardwareMap.get(Servo.class, "nectarGate");
         pollenHood = hardwareMap.get(Servo.class, "pollenHood");
         //nectarHood = hardwareMap.get(Servo.class, "nectarHood");
+
+        intakeLeft = hardwareMap.get(DcMotor.class, "intakeLeft");
+        intakeRight = hardwareMap.get(DcMotor.class, "intakeRight");
+
+        intakeLeft.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     @Override
@@ -87,6 +95,10 @@ public class ShooterPIDTuner extends OpMode {
         if(isShooterOn()) {
             runPollenShooterPID();
             //runNectarShooterPID();
+            if(intake) {
+                intakeLeft.setPower(0.8);
+                intakeRight.setPower(0.8);
+            }
         }
         pollenHood.setPosition(pollenHoodPos);
 

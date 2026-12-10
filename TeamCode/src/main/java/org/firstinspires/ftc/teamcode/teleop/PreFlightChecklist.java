@@ -10,8 +10,8 @@ public class PreFlightChecklist extends OpMode {
             "Is the battery at a satisfactory voltage?",
             "Is the control hub, expansion hub, and pinpoint green?",
             "Is limelight connected?",
-            "q4",
-            "q5",
+            "Is the flywheel grip tape good?",
+            "Is the flywheel sufficiently on the axle?",
             "q6"
     };
 
@@ -19,8 +19,8 @@ public class PreFlightChecklist extends OpMode {
             "Swap the battery.",
             "Investigate issue for respective component.",
             "Check the limelight wire.",
-            "i4",
-            "i5",
+            "Apply more/adjust the tape",
+            "Adjust the flywheel",
             "i6"
     };
 

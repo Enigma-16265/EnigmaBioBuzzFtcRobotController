@@ -30,13 +30,24 @@ public class Drive {
 //        double turn = tracking
 //                ? getVisionTurn()
 //                : -gamepad.right_stick_x;
+        DrivePowers powers;
+        if(!gamepad.left_bumper) {
+            powers = ManualDrive.fieldCentric(
+                    -gamepad.left_stick_y,
+                    -gamepad.left_stick_x,
+                    -gamepad.right_stick_x,
+                    follower.pose().heading()
+            );
+        }
+        else {
+            powers = ManualDrive.fieldCentric(
+                    -gamepad.left_stick_y/1.5,
+                    -gamepad.left_stick_x/1.5,
+                    -gamepad.right_stick_x/1.5,
+                    follower.pose().heading()
+            );
+        }
 
-        DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad.left_stick_y,
-                -gamepad.left_stick_x,
-                -gamepad.right_stick_x,
-                follower.pose().heading()
-        );
 
         //follower.manual();
 

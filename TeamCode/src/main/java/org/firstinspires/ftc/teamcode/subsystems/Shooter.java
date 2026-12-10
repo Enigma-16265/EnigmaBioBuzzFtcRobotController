@@ -8,16 +8,23 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+
+/*
+ * Vel measurements
+ * 55 inches: 0.5 hood, real 1080/1100
+ * x inches: 0.45 hood, real 1060
+ */
+
 /**
  * This class handles everything related to the shooter, including a potential turret.
  */
 public class Shooter {
     private PIDController pollenController, nectarController;
-    private int pollenTargetSpeed = 1040, nectarTargetSpeed = 1100;
+    private int pollenTargetSpeed = 1060, nectarTargetSpeed = 1100;
     private final double pP = 0.021, pI = 0.0, pD = 0.0;
     private final double nP = 0.0, nI = 0.0, nD = 0.0;
-    private final double POLLEN_GATE_OPEN_POS = 0.28;
-    private final double POLLEN_GATE_CLOSE_POS = 0.1;
+    private final double POLLEN_GATE_OPEN_POS = 1;
+    private final double POLLEN_GATE_CLOSE_POS = 0.57;
     private final double NECTAR_GATE_OPEN_POS = 0.6;
     private final double NECTAR_GATE_CLOSE_POS = 0.4;
     //private final int[] pollenShooterSpeeds = {1200, 1250, 1300, 1350};
@@ -26,6 +33,7 @@ public class Shooter {
     private final double[] nectarHoodPoses = {0.5, 0.53, 0.56, 0.59};
     private final double[] distanceThresholds = {44, 47, 50, 53, 56};
     private boolean shooterOn = false;
+    private boolean useDistance = false;
     private DcMotorEx pollenShooter, nectarShooter;
     private Servo pollenGate, nectarGate;
     private Servo pollenHood, nectarHood;
@@ -123,6 +131,13 @@ public class Shooter {
 
      */
 
+    public void toggleUseDistance() {
+        useDistance = !useDistance;
+    }
+    public boolean getUseDistance() {
+        return useDistance;
+    }
+
     private double desiredNectarHoodPosBasedOnDistance(Vision v) {
         double distance = v.getDistanceToFiducial();
         double index = getDistanceIndex(distance);
@@ -158,13 +173,14 @@ public class Shooter {
 //    }
 
     public void setShootersBasedOnDistance(Vision v) {
-        //pollenTargetSpeed = desiredPollenSpeedBasedOnDistance(v);
-        pollenHood.setPosition(desiredPollenHoodPosBasedOnDistance(v));
+        if(useDistance)
+            pollenHood.setPosition(desiredPollenHoodPosBasedOnDistance(v));
     }
 
     public void toggleShooter() {
         shooterOn = !shooterOn;
     }
+
     public boolean isShooterOn() {
         return shooterOn;
     }

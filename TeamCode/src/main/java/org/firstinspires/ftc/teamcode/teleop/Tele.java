@@ -30,6 +30,7 @@ public class Tele extends OpMode {
         telemetry.addData("shooter vel", r.s.getPollenShooterVelocity());
         telemetry.addData("focused cell estimated tx", r.v.getFocusedCellCenterTx());
         telemetry.addData("vision distance", r.s.desiredPollenHoodPosBasedOnDistance(r.v));
+        //telemetry.addLine("distance index", r.s.)
 
         telemetry.update();
     }
